@@ -103,6 +103,16 @@ The React app will automatically connect to the backend API.
 - `POST /api/triage` - Submit triage form
 - `GET /api/triage/:patientId` - Get patient triage history
 
+### Pharmacy Inventory Endpoints *(Admin/Doctor)*
+- `GET /api/pharmacy/inventory/summary` - View high-level stock metrics
+- `GET /api/pharmacy/inventory` - List medications with filtering, search, and pagination
+- `POST /api/pharmacy/inventory` - Add a new medication to inventory
+- `GET /api/pharmacy/inventory/:id` - Retrieve a single medication record
+- `PUT /api/pharmacy/inventory/:id` - Update medication details (non-stock fields)
+- `PATCH /api/pharmacy/inventory/:id/adjust-stock` - Increase or decrease stock with audit trail
+- `GET /api/pharmacy/inventory/:id/transactions` - Review stock movement history
+- `DELETE /api/pharmacy/inventory/:id` - Deactivate a medication without deleting history
+
 ## 🧠 Triage Logic Examples
 
 - **Fever + Cough** → "Possible Flu - Consider rest and fluids"

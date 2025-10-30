@@ -49,6 +49,7 @@ app.use('/api/users', require('./routes/users'));
 app.use('/api/appointments', require('./routes/appointments'));
 app.use('/api/triage', require('./routes/triage'));
 app.use('/api/doctor', require('./routes/doctor'));
+app.use('/api/pharmacy', require('./routes/pharmacy'));
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {

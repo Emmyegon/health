@@ -128,6 +128,180 @@ const validateAppointmentUpdate = [
   handleValidationErrors
 ];
 
+// Inventory validation rules
+const validateInventoryItemCreate = [
+  body('name')
+    .trim()
+    .isLength({ min: 2, max: 150 })
+    .withMessage('Name must be between 2 and 150 characters'),
+  body('sku')
+    .trim()
+    .notEmpty()
+    .withMessage('SKU is required')
+    .isLength({ max: 50 })
+    .withMessage('SKU cannot exceed 50 characters'),
+  body('description')
+    .optional()
+    .isLength({ max: 1000 })
+    .withMessage('Description cannot exceed 1000 characters'),
+  body('category')
+    .optional()
+    .isLength({ max: 100 })
+    .withMessage('Category cannot exceed 100 characters'),
+  body('unit')
+    .optional()
+    .isLength({ max: 50 })
+    .withMessage('Unit cannot exceed 50 characters'),
+  body('quantity')
+    .optional()
+    .isInt({ min: 0 })
+    .withMessage('Quantity must be a non-negative integer'),
+  body('reorderLevel')
+    .optional()
+    .isInt({ min: 0 })
+    .withMessage('Reorder level must be a non-negative integer'),
+  body('price')
+    .optional()
+    .isFloat({ min: 0 })
+    .withMessage('Price must be a non-negative number'),
+  body('batchNumber')
+    .optional()
+    .isLength({ max: 100 })
+    .withMessage('Batch number cannot exceed 100 characters'),
+  body('expiryDate')
+    .optional({ checkFalsy: true })
+    .isISO8601()
+    .withMessage('Expiry date must be a valid date'),
+  body('supplier')
+    .optional()
+    .isObject()
+    .withMessage('Supplier must be an object'),
+  body('supplier.name')
+    .optional({ checkFalsy: true })
+    .isLength({ max: 150 })
+    .withMessage('Supplier name cannot exceed 150 characters'),
+  body('supplier.contact')
+    .optional({ checkFalsy: true })
+    .isLength({ max: 150 })
+    .withMessage('Supplier contact cannot exceed 150 characters'),
+  body('supplier.phone')
+    .optional({ checkFalsy: true })
+    .isLength({ max: 30 })
+    .withMessage('Supplier phone cannot exceed 30 characters'),
+  body('supplier.email')
+    .optional({ checkFalsy: true })
+    .isEmail()
+    .withMessage('Supplier email must be valid'),
+  body('status')
+    .optional()
+    .isIn(['active', 'inactive'])
+    .withMessage('Status must be active or inactive'),
+  handleValidationErrors
+];
+
+const validateInventoryItemUpdate = [
+  body('name')
+    .optional()
+    .isLength({ min: 2, max: 150 })
+    .withMessage('Name must be between 2 and 150 characters'),
+  body('sku')
+    .optional()
+    .isLength({ max: 50 })
+    .withMessage('SKU cannot exceed 50 characters'),
+  body('description')
+    .optional()
+    .isLength({ max: 1000 })
+    .withMessage('Description cannot exceed 1000 characters'),
+  body('category')
+    .optional()
+    .isLength({ max: 100 })
+    .withMessage('Category cannot exceed 100 characters'),
+  body('unit')
+    .optional()
+    .isLength({ max: 50 })
+    .withMessage('Unit cannot exceed 50 characters'),
+  body('reorderLevel')
+    .optional()
+    .isInt({ min: 0 })
+    .withMessage('Reorder level must be a non-negative integer'),
+  body('price')
+    .optional()
+    .isFloat({ min: 0 })
+    .withMessage('Price must be a non-negative number'),
+  body('batchNumber')
+    .optional()
+    .isLength({ max: 100 })
+    .withMessage('Batch number cannot exceed 100 characters'),
+  body('expiryDate')
+    .optional({ checkFalsy: true })
+    .isISO8601()
+    .withMessage('Expiry date must be a valid date'),
+  body('supplier')
+    .optional()
+    .isObject()
+    .withMessage('Supplier must be an object'),
+  body('supplier.name')
+    .optional({ checkFalsy: true })
+    .isLength({ max: 150 })
+    .withMessage('Supplier name cannot exceed 150 characters'),
+  body('supplier.contact')
+    .optional({ checkFalsy: true })
+    .isLength({ max: 150 })
+    .withMessage('Supplier contact cannot exceed 150 characters'),
+  body('supplier.phone')
+    .optional({ checkFalsy: true })
+    .isLength({ max: 30 })
+    .withMessage('Supplier phone cannot exceed 30 characters'),
+  body('supplier.email')
+    .optional({ checkFalsy: true })
+    .isEmail()
+    .withMessage('Supplier email must be valid'),
+  body('status')
+    .optional()
+    .isIn(['active', 'inactive'])
+    .withMessage('Status must be active or inactive'),
+  body('notes')
+    .optional()
+    .isLength({ max: 1000 })
+    .withMessage('Notes cannot exceed 1000 characters'),
+  body('quantity')
+    .not()
+    .exists()
+    .withMessage('Use the stock adjustment endpoint to update quantity'),
+  handleValidationErrors
+];
+
+const validateInventoryAdjustment = [
+  body('quantityChange')
+    .exists()
+    .withMessage('Quantity change is required')
+    .isNumeric()
+    .withMessage('Quantity change must be a number')
+    .custom(value => {
+      if (Number(value) === 0) {
+        throw new Error('Quantity change cannot be zero');
+      }
+      return true;
+    }),
+  body('type')
+    .optional()
+    .isIn(['restock', 'dispense', 'adjustment'])
+    .withMessage('Type must be restock, dispense, or adjustment'),
+  body('note')
+    .optional()
+    .isLength({ max: 500 })
+    .withMessage('Note cannot exceed 500 characters'),
+  body('batchNumber')
+    .optional()
+    .isLength({ max: 100 })
+    .withMessage('Batch number cannot exceed 100 characters'),
+  body('expiryDate')
+    .optional({ checkFalsy: true })
+    .isISO8601()
+    .withMessage('Expiry date must be a valid date'),
+  handleValidationErrors
+];
+
 // Triage validation rules
 const validateTriage = [
   body('symptoms')
@@ -243,6 +417,9 @@ module.exports = {
   validatePasswordUpdate,
   validateAppointment,
   validateAppointmentUpdate,
+  validateInventoryItemCreate,
+  validateInventoryItemUpdate,
+  validateInventoryAdjustment,
   validateTriage,
   validateObjectId,
   validatePagination,
